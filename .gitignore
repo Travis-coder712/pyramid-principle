@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+node_modules/
+.vscode/
+downloads/*.pdf
+scripts/slide-*.jpg

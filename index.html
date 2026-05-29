@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pyramid Principle — Communicate so you're understood the first time</title>
+  <meta name="description" content="A one-and-done module on Barbara Minto's Pyramid Principle: lead with the answer, structure ideas into a pyramid, open with SCQA, group MECE — with worked examples, hands-on builders, and a downloadable PowerPoint toolkit." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,12 88,82 12,82' fill='%23E0A526'/%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      --bg:        #fafbfc;
+      --bg-2:      #ffffff;
+      --bg-3:      #f1f5f9;
+      --border:    #e2e8f0;
+      --border-2:  #cbd5e1;
+      --text:      #0f172a;
+      --text-2:    #334155;
+      --text-3:    #64748b;
+      --text-mute: #94a3b8;
+
+      --navy:      #1e2761;
+      --navy-2:    #2e3c72;
+      --gold:      #c4881a;
+      --gold-soft: #fbf2dc;
+      --ice:       #e8eefb;
+      --emerald:   #10b981;
+      --rose:      #e11d48;
+
+      --radius:    16px;
+      --radius-sm: 10px;
+      --shadow-1:  0 1px 2px rgba(15,23,42,0.04), 0 1px 3px rgba(15,23,42,0.05);
+      --shadow-2:  0 4px 16px rgba(15,23,42,0.06), 0 12px 32px rgba(15,23,42,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: rgba(250,251,252,0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 980px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 9px; font-size: 16px; }
+    .brand .tri { width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 15px solid var(--gold); }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: var(--text-2); text-decoration: none; font-size: 13.5px; font-weight: 500; }
+    .nav-links a:hover { color: var(--navy); }
+    @media (max-width: 720px) { .nav-links { display: none; } }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .eyebrow {
+      display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--gold);
+      background: var(--gold-soft); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-family: 'Instrument Serif', serif; font-weight: 400;
+      font-size: clamp(44px, 7vw, 82px); line-height: 0.98; letter-spacing: -0.03em; margin-bottom: 22px;
+    }
+    .hero h1 em { font-style: italic; color: var(--navy); }
+    .hero p.lede { font-size: clamp(17px, 2.2vw, 21px); color: var(--text-2); max-width: 640px; margin: 0 auto 18px; }
+    .hero .by { font-size: 14px; color: var(--text-3); }
+    .hero .by b { color: var(--text-2); }
+
+    /* Hero pyramid */
+    .hero-pyramid { max-width: 460px; margin: 40px auto 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .hp-row { display: flex; gap: 8px; justify-content: center; width: 100%; }
+    .hp-cell {
+      border-radius: 8px; padding: 12px 10px; font-size: 12.5px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.25;
+    }
+    .hp-apex { background: var(--gold); color: #3a2a05; width: 56%; }
+    .hp-mid  { background: var(--navy); color: #fff; flex: 1; }
+    .hp-base { background: var(--ice); color: var(--navy); flex: 1; font-weight: 500; font-size: 11.5px; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-tag { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .section-tag .n { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--text-mute); }
+    .section-tag .ln { width: 56px; height: 1px; background: var(--border-2); }
+    .section-tag .lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-2); }
+    h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(32px, 5vw, 48px); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h2 em { font-style: italic; color: var(--navy); }
+    .intro { color: var(--text-2); font-size: 17px; max-width: 660px; margin-bottom: 36px; }
+
+    .divider { border: none; border-top: 1px solid var(--border); }
+
+    /* Concept cards */
+    .concept {
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px 28px 26px; margin-bottom: 18px; position: relative; overflow: hidden;
+    }
+    .concept::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--navy); }
+    .concept .ctag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 6px; }
+    .concept h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; }
+    .concept p { color: var(--text-2); font-size: 15.5px; margin-bottom: 10px; }
+    .concept p:last-child { margin-bottom: 0; }
+    .concept .pull { background: var(--ice); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 14.5px; color: var(--navy); margin-top: 14px; }
+    .concept .pull b { font-weight: 700; }
+
+    /* SCQA mini-row */
+    .scqa-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .scqa-row .s { background: var(--bg-3); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .scqa-row .s .k { font-family: 'Instrument Serif', serif; font-size: 26px; color: var(--navy); line-height: 1; }
+    .scqa-row .s .t { font-size: 12px; font-weight: 700; margin: 4px 0 4px; }
+    .scqa-row .s .d { font-size: 11.5px; color: var(--text-3); line-height: 1.4; }
+    @media (max-width: 620px) { .scqa-row { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Example before/after */
+    .toggle { display: inline-flex; background: var(--bg-3); border: 1px solid var(--border); border-radius: 999px; padding: 4px; gap: 4px; margin-bottom: 20px; }
+    .toggle button { border: none; background: transparent; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--text-3); padding: 8px 18px; border-radius: 999px; cursor: pointer; transition: all 0.15s; }
+    .toggle button.active { background: var(--bg-2); color: var(--navy); box-shadow: var(--shadow-1); }
+    .example-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-1); }
+    .example-card .meta { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+    .example-card .meta.bad { color: var(--rose); }
+    .example-card .meta.good { color: var(--emerald); }
+    .example-card .body { font-size: 15px; color: var(--text-2); white-space: pre-wrap; line-height: 1.65; }
+    .example-card .body strong { color: var(--navy); font-weight: 700; }
+    .example-note { font-size: 13.5px; color: var(--text-3); margin-top: 14px; font-style: italic; }
+
+    /* Builders */
+    .builder { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-1); margin-bottom: 22px; }
+    .builder h3 { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+    .builder .sub { font-size: 14px; color: var(--text-3); margin-bottom: 18px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .field label span { color: var(--text-mute); font-weight: 500; text-transform: none; letter-spacing: 0; }
+    .field input, .field textarea {
+      width: 100%; font: inherit; font-size: 14.5px; color: var(--text);
+      border: 1.5px solid var(--border-2); border-radius: 10px; padding: 10px 12px; background: var(--bg);
+      resize: vertical; transition: border-color 0.15s;
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--navy); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 680px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .output { margin-top: 18px; border-top: 1px dashed var(--border-2); padding-top: 18px; }
+    .output .olabel { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); margin-bottom: 10px; }
+    .preview { background: var(--ice); border-radius: var(--radius-sm); padding: 16px 18px; font-size: 15px; color: var(--navy); line-height: 1.6; white-space: pre-wrap; min-height: 40px; }
+    .preview .ph { color: var(--text-mute); font-style: italic; }
+
+    /* live pyramid */
+    .live-pyramid { display: flex; flex-direction: column; align-items: center; gap: 7px; margin: 6px 0 4px; }
+    .lp-apex { background: var(--gold); color: #3a2a05; border-radius: 8px; padding: 12px 14px; width: min(70%, 460px); text-align: center; font-weight: 600; font-size: 14px; }
+    .lp-mids { display: flex; gap: 7px; width: 100%; }
+    .lp-mid { background: var(--navy); color: #fff; border-radius: 8px; padding: 11px 12px; flex: 1; text-align: center; font-size: 13px; font-weight: 500; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+    .lp-empty { opacity: 0.4; font-style: italic; }
+
+    .btnrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 13.5px; font-weight: 600; padding: 10px 18px; border-radius: 999px; cursor: pointer; border: 1.5px solid transparent; transition: all 0.15s; text-decoration: none; }
+    .btn.primary { background: var(--navy); color: #fff; }
+    .btn.primary:hover { background: var(--navy-2); }
+    .btn.ghost { background: transparent; color: var(--text-2); border-color: var(--border-2); }
+    .btn.ghost:hover { color: var(--navy); border-color: var(--navy); }
+    .btn.copied { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .btn svg { width: 15px; height: 15px; }
+
+    /* Download / toolkit */
+    .toolkit { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 34px; }
+    .toolkit h2 { color: #fff; }
+    .toolkit h2 em { color: var(--gold); }
+    .toolkit p { color: var(--ice); font-size: 16px; max-width: 620px; margin-bottom: 22px; }
+    .dl { display: flex; align-items: center; gap: 18px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius-sm); padding: 18px 20px; flex-wrap: wrap; }
+    .dl .ic { width: 46px; height: 46px; border-radius: 11px; background: var(--gold); color: #3a2a05; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+    .dl .info { flex: 1; min-width: 200px; }
+    .dl .info .t { font-weight: 700; font-size: 16px; }
+    .dl .info .d { font-size: 13.5px; color: var(--ice); }
+    .dl .btn.primary { background: var(--gold); color: #3a2a05; }
+    .dl .btn.primary:hover { background: #d49a2e; }
+    .toolkit ul { margin: 18px 0 0; padding-left: 20px; color: var(--ice); font-size: 14.5px; }
+    .toolkit ul li { margin-bottom: 5px; }
+
+    footer { padding: 50px 0 70px; text-align: center; color: var(--text-3); font-size: 14px; border-top: 1px solid var(--border); margin-top: 30px; }
+    footer a { color: var(--navy); font-weight: 500; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer .meta { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--text-mute); margin-top: 10px; }
+
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--navy); color: #fff; padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: var(--shadow-2); opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 100; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="tri"></span> The Pyramid Principle</div>
+      <nav class="nav-links">
+        <a href="#concepts">Concepts</a>
+        <a href="#examples">Examples</a>
+        <a href="#practice">Practise</a>
+        <a href="#toolkit">Toolkit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="eyebrow">A one-and-done module</span>
+      <h1>Say the <em>answer</em> first.<br>Then prove it.</h1>
+      <p class="lede">Barbara Minto's Pyramid Principle is the single most useful structure for business writing: a clear answer on top, supported by ideas that group neatly beneath it. Learn it once, use it forever.</p>
+      <p class="by">After <b>Barbara Minto</b> · the method she built at McKinsey · ~20 minutes</p>
+
+      <div class="hero-pyramid" aria-hidden="true">
+        <div class="hp-row"><div class="hp-cell hp-apex">The answer</div></div>
+        <div class="hp-row">
+          <div class="hp-cell hp-mid">Because A</div>
+          <div class="hp-cell hp-mid">Because B</div>
+          <div class="hp-cell hp-mid">Because C</div>
+        </div>
+        <div class="hp-row">
+          <div class="hp-cell hp-base">fact · fact</div>
+          <div class="hp-cell hp-base">fact · fact</div>
+          <div class="hp-cell hp-base">fact · fact</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- WHY -->
+    <section id="why">
+      <div class="section-tag"><span class="n">01</span><span class="ln"></span><span class="lbl">Why it matters</span></div>
+      <h2>Your reader decides <em>fast</em>.</h2>
+      <p class="intro">Most writing buries the point — it walks the reader through the author's thinking and hopes they arrive at the conclusion. Busy readers don't. They skim the top, guess your point, and move on. The Pyramid Principle flips it: you give the answer immediately, then arrange your support so any reader, at any depth, follows the logic. It works for an email, a one-pager, a board paper, or a 60-slide deck.</p>
+    </section>
+
+    <!-- CONCEPTS -->
+    <section id="concepts">
+      <div class="section-tag"><span class="n">02</span><span class="ln"></span><span class="lbl">The concepts</span></div>
+      <h2>Five ideas, <em>start to finish</em>.</h2>
+      <p class="intro">Everything in the method reduces to these five. Read them top to bottom — each builds on the last.</p>
+
+      <div class="concept">
+        <div class="ctag">Concept 1</div>
+        <h3>Lead with the answer (BLUF)</h3>
+        <p>Open with your conclusion — the one thing you want the reader to know. Don't make them earn it by reading to the end. This single line is your <b>governing thought</b>: state it as a complete sentence, not a topic ("We should exit the contract", not "The contract").</p>
+        <div class="pull"><b>Test:</b> if the reader saw only your first sentence, would they know what you think and what you want them to do?</div>
+      </div>
+
+      <div class="concept">
+        <div class="ctag">Concept 2</div>
+        <h3>Build a pyramid, not a list</h3>
+        <p>Below the governing thought sit a few <b>key lines</b> — the reasons it's true. Below each key line sit the supporting facts. The shape is a pyramid: one idea up top, widening into detail below.</p>
+        <p>Two relationships hold it together. <b>Vertically</b>, every box answers the question the box above it raises ("Why do you say that?" → the key lines answer). <b>Horizontally</b>, the boxes in a group share one kind of logic and don't overlap.</p>
+        <div class="pull"><b>Rule of thumb:</b> aim for three key lines, never more than five. If you have seven reasons, you haven't found the groups yet.</div>
+      </div>
+
+      <div class="concept">
+        <div class="ctag">Concept 3</div>
+        <h3>Open with S-C-Q-A</h3>
+        <p>Before the answer lands, earn the reader's attention with a four-beat opening that ends on the exact question your document answers.</p>
+        <div class="scqa-row">
+          <div class="s"><div class="k">S</div><div class="t">Situation</div><div class="d">Stable background the reader already accepts.</div></div>
+          <div class="s"><div class="k">C</div><div class="t">Complication</div><div class="d">What changed — the tension that forces action.</div></div>
+          <div class="s"><div class="k">Q</div><div class="t">Question</div><div class="d">The question that tension raises.</div></div>
+          <div class="s"><div class="k">A</div><div class="t">Answer</div><div class="d">Your governing thought — the top of the pyramid.</div></div>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="ctag">Concept 4</div>
+        <h3>Keep groups MECE</h3>
+        <p>Each group of ideas should be <b>M</b>utually <b>E</b>xclusive (no overlaps — a fact belongs to one group only) and <b>C</b>ollectively <b>E</b>xhaustive (no gaps — together they cover everything that matters).</p>
+        <p>MECE is what makes a pyramid feel airtight. Overlaps make you sound repetitive; gaps let a sceptic say "but what about…".</p>
+        <div class="pull"><b>Test:</b> could any supporting point sit under two key lines? (re-cut it) — and what would a critic say you left out? (add it)</div>
+      </div>
+
+      <div class="concept">
+        <div class="ctag">Concept 5</div>
+        <h3>Order each group on purpose</h3>
+        <p>Within a group, ideas relate in one of two ways. <b>Deductive</b>: a chain of reasoning — A is true, B follows, therefore C. Powerful but tiring; use it sparingly. <b>Inductive</b>: a set of like ideas summarised by one — three reasons, all the same kind of thing, so what? Usually clearer.</p>
+        <p>When the ideas are inductive, give them a deliberate order: by <b>time</b> (first, then, finally), by <b>structure</b> (north, south, east), or by <b>degree</b> (most important first).</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- EXAMPLES -->
+    <section id="examples">
+      <div class="section-tag"><span class="n">03</span><span class="ln"></span><span class="lbl">Worked example</span></div>
+      <h2>The same email, <em>rewritten</em>.</h2>
+      <p class="intro">A project lead needs sign-off to delay a launch. Here's the version that buries the point — and the pyramid version. Same facts, very different odds of a fast "yes".</p>
+
+      <div class="toggle" role="tablist">
+        <button id="tab-before" class="active" onclick="showExample('before')">Before — buried</button>
+        <button id="tab-after" onclick="showExample('after')">After — pyramid</button>
+      </div>
+
+      <div id="ex-before" class="example-card">
+        <div class="meta bad">Before · the reader has to dig for the ask</div>
+        <div class="body">Hi Dana,
+
+I wanted to give you an update on the payments migration. As you know we've been working through the vendor integration and there have been a few moving parts. The QA team flagged some issues last week, and we also had two engineers out sick. We've been doing our best to keep to the timeline but the third-party sandbox was down for three days which didn't help.
+
+There's also the question of the compliance review, which hasn't come back yet, and we think it might take another week. So given all of that, we're a bit worried about hitting the 30th. I wanted to flag it and see what you think we should do about the date.</div>
+        <div class="example-note">The decision Dana has to make — and what she's being asked to approve — only appears in the last sentence, vaguely.</div>
+      </div>
+
+      <div id="ex-after" class="example-card" style="display:none;">
+        <div class="meta good">After · answer first, support grouped beneath</div>
+        <div class="body"><strong>Hi Dana — I recommend we move the payments launch from the 30th to the 14th. I need your sign-off by Thursday to reset expectations with the retail team.</strong>
+
+Three things put the 30th out of reach:
+
+• <strong>Compliance isn't cleared.</strong> The review is still open and the team estimates another week — we can't go live without it.
+• <strong>We lost a week of build time.</strong> The vendor sandbox was down three days and two engineers were on sick leave.
+• <strong>QA found blocking issues.</strong> Last week's pass surfaced defects we won't responsibly ship with.
+
+The 14th absorbs all three with a small buffer. If you'd rather hold the 30th, the only path is dropping the compliance gate — which I don't advise.</div>
+        <div class="example-note">Answer and ask in the first two lines. Three MECE reasons, each a complete sentence. Dana can decide from the first paragraph alone.</div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- PRACTICE -->
+    <section id="practice">
+      <div class="section-tag"><span class="n">04</span><span class="ln"></span><span class="lbl">Now you</span></div>
+      <h2>Build one <em>yourself</em>.</h2>
+      <p class="intro">Reading won't make it stick — building will. Use a real thing you need to write this week. Fill these in, copy the result, and paste it where you're drafting. Nothing is stored; it all stays in your browser.</p>
+
+      <!-- SCQA builder -->
+      <div class="builder">
+        <h3>1 · Write your opening (SCQA)</h3>
+        <p class="sub">Four short lines. The answer you write here is the same one you'll put on top of the pyramid below.</p>
+        <div class="field"><label>Situation <span>— the settled background</span></label><textarea id="sc-s" rows="2" placeholder="e.g. The payments migration has been running to the plan we agreed in March."></textarea></div>
+        <div class="field"><label>Complication <span>— what changed</span></label><textarea id="sc-c" rows="2" placeholder="e.g. Three things have since put the 30 June launch date at risk."></textarea></div>
+        <div class="field"><label>Question <span>— what the reader now asks</span></label><textarea id="sc-q" rows="2" placeholder="e.g. Should we still launch on the 30th?"></textarea></div>
+        <div class="field"><label>Answer <span>— your governing thought</span></label><textarea id="sc-a" rows="2" placeholder="e.g. No — we should move the launch to 14 July, and I need sign-off by Thursday."></textarea></div>
+        <div class="output">
+          <div class="olabel">Your opening</div>
+          <div id="scqa-preview" class="preview"><span class="ph">Fill the four fields above and your opening paragraph appears here.</span></div>
+          <div class="btnrow">
+            <button class="btn primary" data-copy-target="scqa-preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy opening</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pyramid builder -->
+      <div class="builder">
+        <h3>2 · Build your pyramid</h3>
+        <p class="sub">Your answer on top, then the (ideally three) reasons it's true. Each key line should be a full sentence — and the three together should be MECE.</p>
+        <div class="field"><label>Governing thought <span>— carries over from your answer above</span></label><input id="py-g" type="text" placeholder="e.g. We should move the launch to 14 July."></div>
+        <div class="grid-3">
+          <div class="field"><label>Key line 1</label><textarea id="py-1" rows="3" placeholder="A complete sentence — why it's true."></textarea></div>
+          <div class="field"><label>Key line 2</label><textarea id="py-2" rows="3" placeholder="A complete sentence — why it's true."></textarea></div>
+          <div class="field"><label>Key line 3</label><textarea id="py-3" rows="3" placeholder="A complete sentence — why it's true."></textarea></div>
+        </div>
+        <div class="output">
+          <div class="olabel">Your pyramid</div>
+          <div class="live-pyramid">
+            <div id="lp-apex" class="lp-apex"><span class="lp-empty">your governing thought</span></div>
+            <div class="lp-mids">
+              <div id="lp-1" class="lp-mid"><span class="lp-empty">key line 1</span></div>
+              <div id="lp-2" class="lp-mid"><span class="lp-empty">key line 2</span></div>
+              <div id="lp-3" class="lp-mid"><span class="lp-empty">key line 3</span></div>
+            </div>
+          </div>
+          <div class="btnrow">
+            <button class="btn primary" id="copy-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy as outline</button>
+            <button class="btn ghost" id="copy-critique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg> Copy an AI critique prompt</button>
+          </div>
+          <p class="example-note">The critique prompt wraps your pyramid in instructions for Claude or Copilot to stress-test it for MECE, gaps, and weak logic — no flattery. Paste it into a chat.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- TOOLKIT -->
+    <section id="toolkit">
+      <div class="section-tag"><span class="n">05</span><span class="ln"></span><span class="lbl">Take it with you</span></div>
+      <div class="toolkit">
+        <h2>The <em>toolkit</em>.</h2>
+        <p>A PowerPoint deck of reusable templates — duplicate a slide, drop in your content, delete the rest. Store it somewhere you'll find it the next time you have to write something that matters.</p>
+        <div class="dl">
+          <div class="ic">PPTX</div>
+          <div class="info">
+            <div class="t">Pyramid Principle Toolkit</div>
+            <div class="d">6 editable slide templates · ~150 KB · PowerPoint</div>
+          </div>
+          <a class="btn primary" href="downloads/Pyramid-Principle-Toolkit.pptx" download>Download .pptx</a>
+        </div>
+        <ul>
+          <li>SCQA storyline — the opening, fill-in</li>
+          <li>Bottom-line-up-front executive summary</li>
+          <li>The pyramid — full visual structure</li>
+          <li>MECE check — group sanity-check worksheet</li>
+          <li>Deductive vs inductive — reference card</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap">
+    <p>Part of <a href="https://travis-coder712.github.io/studio/">Studio</a> · built by Travis Hughes</p>
+    <p class="meta">Method: Barbara Minto, <em>The Pyramid Principle</em> · this module is an independent learning aid</p>
+  </footer>
+
+  <div id="toast" class="toast">Copied to clipboard</div>
+
+  <script>
+    // ---------- example toggle ----------
+    function showExample(which) {
+      var before = which === 'before';
+      document.getElementById('ex-before').style.display = before ? '' : 'none';
+      document.getElementById('ex-after').style.display = before ? 'none' : '';
+      document.getElementById('tab-before').classList.toggle('active', before);
+      document.getElementById('tab-after').classList.toggle('active', !before);
+    }
+
+    // ---------- toast ----------
+    var toastTimer;
+    function toast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1800);
+    }
+
+    // ---------- clipboard ----------
+    function legacyCopy(text) {
+      return new Promise(function (resolve, reject) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-1000px';
+          ta.setAttribute('readonly', '');
+          document.body.appendChild(ta); ta.focus(); ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          ok ? resolve() : reject();
+        } catch (e) { reject(e); }
+      });
+    }
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+      }
+      return legacyCopy(text);
+    }
+    function flashCopied(btn) {
+      if (!btn) return;
+      var orig = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Copied';
+      setTimeout(function () { btn.classList.remove('copied'); btn.innerHTML = orig; }, 1800);
+    }
+
+    // ---------- SCQA builder ----------
+    var scIds = ['sc-s', 'sc-c', 'sc-q', 'sc-a'];
+    function val(id) { return (document.getElementById(id).value || '').trim(); }
+    function renderSCQA() {
+      var s = val('sc-s'), c = val('sc-c'), q = val('sc-q'), a = val('sc-a');
+      var p = document.getElementById('scqa-preview');
+      if (!s && !c && !q && !a) {
+        p.innerHTML = '<span class="ph">Fill the four fields above and your opening paragraph appears here.</span>';
+        return;
+      }
+      // Question is usually implied rather than written out; keep it if short.
+      var parts = [s, c, q, a].filter(Boolean);
+      p.textContent = parts.join(' ');
+    }
+    scIds.forEach(function (id) { document.getElementById(id).addEventListener('input', function () { renderSCQA(); syncGoverning(); }); });
+
+    function syncGoverning() {
+      var g = document.getElementById('py-g');
+      if (!g.dataset.touched) { g.value = val('sc-a'); renderPyramid(); }
+    }
+    document.getElementById('py-g').addEventListener('input', function () { this.dataset.touched = '1'; renderPyramid(); });
+
+    // ---------- pyramid builder ----------
+    var kIds = ['py-1', 'py-2', 'py-3'];
+    function setCell(el, text, placeholder) {
+      if (text) { el.textContent = text; }
+      else { el.innerHTML = '<span class="lp-empty">' + placeholder + '</span>'; }
+    }
+    function renderPyramid() {
+      setCell(document.getElementById('lp-apex'), val('py-g'), 'your governing thought');
+      setCell(document.getElementById('lp-1'), val('py-1'), 'key line 1');
+      setCell(document.getElementById('lp-2'), val('py-2'), 'key line 2');
+      setCell(document.getElementById('lp-3'), val('py-3'), 'key line 3');
+    }
+    kIds.forEach(function (id) { document.getElementById(id).addEventListener('input', renderPyramid); });
+
+    function outlineText() {
+      var g = val('py-g') || '[governing thought]';
+      var lines = ['GOVERNING THOUGHT', g, ''];
+      kIds.forEach(function (id, i) {
+        var v = val(id);
+        if (v) lines.push((i + 1) + '. ' + v);
+      });
+      return lines.join('\n');
+    }
+    function critiquePrompt() {
+      var g = val('py-g') || '[governing thought]';
+      var keys = kIds.map(function (id) { return val(id); }).filter(Boolean)
+        .map(function (v, i) { return (i + 1) + '. ' + v; }).join('\n');
+      return [
+        "I'm using Barbara Minto's Pyramid Principle to structure an argument. Here is my draft pyramid.",
+        '',
+        'Governing thought: ' + g,
+        'Key lines:',
+        keys || '(none yet)',
+        '',
+        'Stress-test it. Be direct and critical — no flattery, no praise.',
+        '1. Is the governing thought a clear, single answer stated as a complete sentence?',
+        '2. Are the key lines MECE — any overlaps, any gaps?',
+        '3. Does each key line actually support the governing thought, or is it just a topic?',
+        '4. Is the logic inductive (like ideas) or deductive (a chain) — and is that the right choice?',
+        '5. Rewrite the weakest key line so it is sharper.'
+      ].join('\n');
+    }
+
+    // copy buttons (generic, by data-copy-target)
+    document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.getAttribute('data-copy-target'));
+        var text = (el.querySelector('.ph')) ? '' : el.textContent.trim();
+        if (!text) { toast('Nothing to copy yet'); return; }
+        copyText(text).then(function () { flashCopied(btn); toast('Copied to clipboard'); });
+      });
+    });
+    document.getElementById('copy-outline').addEventListener('click', function () {
+      copyText(outlineText()).then(function () { flashCopied(this); toast('Outline copied'); }.bind(this));
+    });
+    document.getElementById('copy-critique').addEventListener('click', function () {
+      copyText(critiquePrompt()).then(function () { flashCopied(this); toast('Critique prompt copied'); }.bind(this));
+    });
+
+    renderSCQA();
+    renderPyramid();
+  </script>
+
+</body>
+</html>
